@@ -1,0 +1,764 @@
+/* ============================================================
+   VALENTINE PROPOSAL — STYLE.CSS
+   A cute, romantic, pinkish aesthetic for the proposal page.
+   ============================================================ */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --pink-light: #fff0f5;
+  --pink-soft: #ffb6c1;
+  --pink-medium: #ff85a2;
+  --pink-dark: #e84a7a;
+  --pink-deep: #c9184a;
+  --cream: #fff8f0;
+  --gold: #d4a843;
+  --text-dark: #4a2040;
+  --text-muted: #7a5070;
+  --white: #ffffff;
+  --shadow-soft: 0 8px 32px rgba(200, 80, 120, 0.18);
+  --shadow-card: 0 4px 20px rgba(200, 80, 120, 0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font-display: 'Caveat', cursive;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(
+    135deg,
+    #ffe4ec 0%,
+    #ffd6e0 25%,
+    #ffc8d6 50%,
+    #ffd6e0 75%,
+    #ffe4ec 100%
+  );
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: var(--text-dark);
+  position: relative;
+}
+
+/* ============================================================
+   FLOATING HEARTS BACKGROUND
+   ============================================================ */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 1.4rem;
+  color: rgba(255, 130, 160, 0.25);
+  animation: floatUp linear infinite;
+  /* Stagger each heart using the --i custom property */
+  left: calc(var(--i) * 8.33%);
+  animation-duration: calc(8s + var(--i) * 1.5s);
+  animation-delay: calc(var(--i) * -1.3s);
+  bottom: -40px;
+}
+
+.floating-heart:nth-child(even) {
+  font-size: 1rem;
+  color: rgba(255, 160, 190, 0.18);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-105vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   MAIN CONTAINER — LANDING STATE
+   ============================================================ */
+#main-container {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  padding: 3rem 2.5rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  border: 1.5px solid rgba(255, 182, 193, 0.4);
+  animation: fadeScaleIn 0.6s ease-out;
+}
+
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ---------- Hero Photo ---------- */
+.hero-photo-wrapper {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 1.8rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--pink-soft);
+  box-shadow: 0 6px 28px rgba(232, 74, 122, 0.25);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Typography ---------- */
+.title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1.2;
+  color: var(--pink-deep);
+  margin-bottom: 0.6rem;
+}
+
+.subtitle {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--pink-dark);
+  margin-top: 0.25rem;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 2.2rem;
+  font-style: italic;
+}
+
+/* ---------- Buttons ---------- */
+.button-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.85rem 2.2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+  outline: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--pink-dark);
+  outline-offset: 3px;
+}
+
+/* YES Button */
+.btn-yes {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-deep));
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(232, 74, 122, 0.35);
+  font-size: 1.35rem;
+  padding: 1rem 3rem;
+}
+
+.btn-yes:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px rgba(232, 74, 122, 0.45);
+}
+
+.btn-yes:active {
+  transform: scale(0.98);
+}
+
+/* NO Button — positioned absolutely on the page */
+.btn-no {
+  position: absolute;
+  z-index: 10;
+  background: var(--white);
+  color: var(--text-dark);
+  border: 2px solid var(--pink-soft);
+  padding: 0.9rem 2.4rem;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow-card);
+  /* Start position — will be overridden by JS */
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-no:hover {
+  border-color: var(--pink-medium);
+}
+
+/* Angry state — nuke every bit of button chrome, center on screen */
+.btn-no.angry {
+  all: unset !important;
+  /* Pin to center of viewport */
+  position: fixed !important;
+  z-index: 100 !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  transition: none !important;
+  /* Override any inline styles from JS movement */
+}
+
+/* Angry face image — starts at 10x, grows to 20x with animation */
+.angry-img {
+  display: block;
+  pointer-events: none;
+  background: none;
+  background-color: transparent;
+  border: none;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px rgba(211, 47, 47, 0.6));
+  animation: angryZoom 1s ease-out forwards, angryShake 0.12s ease-in-out 5;
+}
+
+@keyframes angryZoom {
+  0% {
+    width: 500px;
+    height: 500px;
+  }
+  100% {
+    width: 1000px;
+    height: 1000px;
+  }
+}
+
+@keyframes angryShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+/* ---- Red flash overlay when "No" is caught ---- */
+.red-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(211, 47, 47, 0.0) 30%,
+    rgba(211, 47, 47, 0.45) 100%
+  );
+  animation: redFlash 1s ease-out forwards;
+}
+
+@keyframes redFlash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Hidden state — used after "Yes" is clicked */
+.btn-no.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   SUCCESS STATE — BOARDING PASS
+   ============================================================ */
+#main-container.success-state {
+  max-width: 680px;
+  width: 95%;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border: none;
+  animation: fadeScaleIn 0.7s ease-out;
+}
+
+.boarding-pass {
+  background: var(--cream);
+  border: 2.5px dashed var(--pink-medium);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft), 0 2px 0 rgba(232, 74, 122, 0.08);
+  position: relative;
+}
+
+/* The notch cutouts on left/right edges */
+.boarding-pass::before,
+.boarding-pass::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #ffd6e0; /* matches the body gradient roughly */
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.boarding-pass::before {
+  left: -15px;
+}
+
+.boarding-pass::after {
+  right: -15px;
+}
+
+/* Header strip */
+.bp-header {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-deep));
+  color: var(--white);
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bp-header-logo {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.bp-header-class {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
+}
+
+/* Body of the boarding pass */
+.bp-body {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  align-items: start;
+}
+
+.bp-photo-wrapper {
+  width: 160px;
+  height: 200px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 3px solid var(--pink-soft);
+  box-shadow: 0 2px 10px rgba(232, 74, 122, 0.15);
+  flex-shrink: 0;
+}
+
+.bp-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bp-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bp-route {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+.bp-route-from,
+.bp-route-to {
+  text-align: center;
+}
+
+.bp-route-code {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  line-height: 1;
+}
+
+.bp-route-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bp-route-arrow {
+  font-size: 1.4rem;
+  color: var(--pink-medium);
+  flex-shrink: 0;
+}
+
+.bp-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.bp-info-item {
+  background: rgba(255, 182, 193, 0.15);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+}
+
+.bp-info-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.bp-info-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+}
+
+/* Tear line */
+.bp-tear-line {
+  border: none;
+  border-top: 2px dashed var(--pink-soft);
+  margin: 0 1.5rem;
+}
+
+/* Footer */
+.bp-footer {
+  padding: 1.3rem 2rem 1.5rem;
+  text-align: center;
+}
+
+.bp-message {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--pink-deep);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+/* Download button for boarding pass image */
+.btn-download {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-deep));
+  color: var(--white) !important;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 18px rgba(232, 74, 122, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.8rem;
+}
+
+.btn-download:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 24px rgba(232, 74, 122, 0.5);
+}
+
+.btn-download:active {
+  transform: scale(0.97);
+}
+
+.bp-confirmation {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   BALLOONS — Rising on "Yes" click
+   ============================================================ */
+.balloons-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  font-size: 3rem;
+  animation: balloonRise linear forwards;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes balloonRise {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-55vh) rotate(-10deg) scale(1.05);
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(15deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+/* ---- Tablets & large phones ---- */
+@media (max-width: 700px) {
+  #main-container.success-state {
+    max-width: 95%;
+  }
+
+  .bp-body {
+    grid-template-columns: 140px 1fr;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .bp-photo-wrapper {
+    width: 130px;
+    height: 170px;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 520px) {
+  body {
+    padding: 1rem 0;
+    align-items: flex-start;
+    padding-top: 1.5rem;
+  }
+
+  #main-container {
+    width: 94%;
+    padding: 2rem 1.5rem 1.8rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .hero-photo-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .btn-yes {
+    font-size: 1.2rem;
+    padding: 0.9rem 2.5rem;
+  }
+
+  /* Boarding pass mobile: stack photo above details */
+  #main-container.success-state {
+    width: 96%;
+  }
+
+  .bp-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 1rem 1.2rem;
+  }
+
+  .bp-photo-wrapper {
+    width: 130px;
+    height: 170px;
+  }
+
+  .bp-details {
+    width: 100%;
+  }
+
+  .bp-route {
+    justify-content: center;
+  }
+
+  .bp-route-code {
+    font-size: 1.6rem;
+  }
+
+  .bp-route-label {
+    font-size: 0.65rem;
+  }
+
+  .bp-header {
+    padding: 1rem 1.2rem;
+  }
+
+  .bp-header-logo {
+    font-size: 1.5rem;
+  }
+
+  .bp-header-class {
+    font-size: 0.75rem;
+  }
+
+  .bp-info-grid {
+    gap: 0.4rem;
+  }
+
+  .bp-info-value {
+    font-size: 0.85rem;
+  }
+
+  .bp-footer {
+    padding: 1rem 1.2rem 1.2rem;
+  }
+
+  .bp-message {
+    font-size: 1.3rem;
+  }
+
+  .btn-download {
+    font-size: 0.95rem;
+    padding: 0.8rem 1.6rem;
+  }
+
+  .bp-confirmation {
+    font-size: 0.65rem;
+  }
+
+  /* No button on mobile */
+  .btn-no {
+    padding: 0.8rem 2rem;
+    font-size: 1.05rem;
+  }
+
+  .angry-img {
+    animation: angryZoomMobile 1s ease-out forwards, angryShake 0.12s ease-in-out 5;
+  }
+
+  @keyframes angryZoomMobile {
+    0% {
+      width: 300px;
+      height: 300px;
+    }
+    100% {
+      width: 600px;
+      height: 600px;
+    }
+  }
+
+  /* Balloons slightly smaller on mobile */
+  .balloon {
+    font-size: 2.2rem;
+  }
+}
+
+/* ---- Very small phones ---- */
+@media (max-width: 360px) {
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+  }
+
+  .hero-photo-wrapper {
+    width: 130px;
+    height: 130px;
+  }
+
+  .btn-yes {
+    font-size: 1.1rem;
+    padding: 0.85rem 2rem;
+  }
+
+  .bp-route-code {
+    font-size: 1.4rem;
+  }
+
+  .bp-photo-wrapper {
+    width: 110px;
+    height: 145px;
+  }
+}
